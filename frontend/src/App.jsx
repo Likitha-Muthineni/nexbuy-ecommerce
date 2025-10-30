@@ -250,36 +250,16 @@ const ProductCard = ({ product, onAddToCart, onView, onAddToWishlist, isInWishli
   );
 };
 
-// Product Detail Modal with Write Review
+// Product Detail Modal
 const ProductDetailModal = ({ product, onClose, onAddToCart }) => {
   const [quantity, setQuantity] = useState(1);
   const [selectedImage, setSelectedImage] = useState(0);
   const [activeTab, setActiveTab] = useState('details');
-  const [reviews, setReviews] = useState([
+  const images = [product.imageUrl, product.imageUrl];
+  const reviews = [
     { id: 1, name: 'Priya S', rating: 5, comment: 'Excellent product! Highly recommend', date: '2024-10-20' },
     { id: 2, name: 'Rahul K', rating: 4, comment: 'Good quality, fast delivery', date: '2024-10-18' }
-  ]);
-  const [showReviewForm, setShowReviewForm] = useState(false);
-  const [newReview, setNewReview] = useState({ rating: 5, comment: '' });
-  const images = [product.imageUrl, product.imageUrl];
-
-  const handleSubmitReview = () => {
-    if (!newReview.comment.trim()) {
-      alert('Please write a comment');
-      return;
-    }
-    const review = {
-      id: Date.now(),
-      name: 'You',
-      rating: newReview.rating,
-      comment: newReview.comment,
-      date: new Date().toLocaleDateString()
-    };
-    setReviews([review, ...reviews]);
-    setNewReview({ rating: 5, comment: '' });
-    setShowReviewForm(false);
-    alert('Review submitted successfully!');
-  };
+  ];
 
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4 overflow-y-auto">
@@ -311,7 +291,7 @@ const ProductDetailModal = ({ product, onClose, onAddToCart }) => {
                   <Star key={i} className={`w-5 h-5 ${i < Math.floor(product.rating) ? 'fill-amber-400 text-amber-400' : 'text-gray-300'}`} />
                 ))}
               </div>
-              <span className="text-gray-600">({reviews.length} reviews)</span>
+              <span className="text-gray-600">({product.reviewCount} reviews)</span>
             </div>
 
             <div className="mb-6">
@@ -366,58 +346,21 @@ const ProductDetailModal = ({ product, onClose, onAddToCart }) => {
           )}
 
           {activeTab === 'reviews' && (
-            <div>
-              <div className="flex justify-between items-center mb-6">
-                <h3 className="font-bold text-lg">Customer Reviews</h3>
-                <button onClick={() => setShowReviewForm(!showReviewForm)} className="px-6 py-2 bg-gradient-to-r from-amber-600 to-yellow-500 text-white font-semibold rounded-xl hover:shadow-lg transition">
-                  Write Review
-                </button>
-              </div>
-
-              {showReviewForm && (
-                <div className="bg-gray-50 rounded-xl p-6 mb-6">
-                  <h4 className="font-semibold mb-4">Write Your Review</h4>
-                  <div className="mb-4">
-                    <label className="block text-sm font-medium mb-2">Rating</label>
-                    <div className="flex gap-2">
-                      {[1, 2, 3, 4, 5].map(star => (
-                        <button key={star} onClick={() => setNewReview({...newReview, rating: star})} className="focus:outline-none">
-                          <Star className={`w-8 h-8 ${star <= newReview.rating ? 'fill-amber-400 text-amber-400' : 'text-gray-300'}`} />
-                        </button>
+            <div className="space-y-4">
+              {reviews.map(review => (
+                <div key={review.id} className="bg-gray-50 rounded-xl p-4">
+                  <div className="flex items-center justify-between mb-2">
+                    <span className="font-semibold">{review.name}</span>
+                    <div className="flex">
+                      {[...Array(5)].map((_, i) => (
+                        <Star key={i} className={`w-4 h-4 ${i < review.rating ? 'fill-amber-400 text-amber-400' : 'text-gray-300'}`} />
                       ))}
                     </div>
                   </div>
-                  <div className="mb-4">
-                    <label className="block text-sm font-medium mb-2">Your Review</label>
-                    <textarea value={newReview.comment} onChange={(e) => setNewReview({...newReview, comment: e.target.value})} className="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:outline-none focus:border-amber-500 min-h-32" placeholder="Share your experience with this product..." />
-                  </div>
-                  <div className="flex gap-3">
-                    <button onClick={handleSubmitReview} className="px-6 py-2 bg-gradient-to-r from-amber-600 to-yellow-500 text-white rounded-xl font-semibold hover:shadow-lg transition">
-                      Submit Review
-                    </button>
-                    <button onClick={() => setShowReviewForm(false)} className="px-6 py-2 bg-gray-200 text-gray-700 rounded-xl font-semibold hover:bg-gray-300 transition">
-                      Cancel
-                    </button>
-                  </div>
+                  <p className="text-gray-700 mb-1">{review.comment}</p>
+                  <span className="text-xs text-gray-500">{review.date}</span>
                 </div>
-              )}
-
-              <div className="space-y-4">
-                {reviews.map(review => (
-                  <div key={review.id} className="bg-gray-50 rounded-xl p-4">
-                    <div className="flex items-center justify-between mb-2">
-                      <span className="font-semibold">{review.name}</span>
-                      <div className="flex">
-                        {[...Array(5)].map((_, i) => (
-                          <Star key={i} className={`w-4 h-4 ${i < review.rating ? 'fill-amber-400 text-amber-400' : 'text-gray-300'}`} />
-                        ))}
-                      </div>
-                    </div>
-                    <p className="text-gray-700 mb-1">{review.comment}</p>
-                    <span className="text-xs text-gray-500">{review.date}</span>
-                  </div>
-                ))}
-              </div>
+              ))}
             </div>
           )}
         </div>
@@ -503,7 +446,6 @@ const MainApp = () => {
   const [shippingAddress, setShippingAddress] = useState('');
   const [minPrice, setMinPrice] = useState(0);
   const [maxPrice, setMaxPrice] = useState(200000);
-  const [showFilters, setShowFilters] = useState(false);
 
   const categories = {
     'Fashion': ['All', 'Women', 'Men', 'Kids', 'Footwear'],
