@@ -1,6 +1,3 @@
-// User.java - CORRECTED
-// Location: src/main/java/com/nexbuy/model/User.java
-
 package com.nexbuy.model;
 
 import jakarta.persistence.*;

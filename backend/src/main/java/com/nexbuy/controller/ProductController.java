@@ -73,18 +73,19 @@ public class ProductController {
         
         return ResponseEntity.ok(productDTOs);
     }
-    
-    private ProductDTO convertToDTO(Product product) {
-        return ProductDTO.builder()
-            .id(product.getId())
-            .name(product.getName())
-            .description(product.getDescription())
-            .price(product.getPrice())
-            .imageUrl(product.getImageUrl())
-            .category(product.getCategory())
-            .stock(product.getStock())
-            .rating(product.getRating())
-            .reviewCount(product.getReviewCount())
-            .build();
-    }
+private ProductDTO convertToDTO(Product product) {
+    return ProductDTO.builder()
+        .id(product.getId())
+        .name(product.getName())
+        .description(product.getDescription())
+        .price(product.getPrice())
+        .imageUrl(product.getImageUrl())
+        .category(product.getCategory())
+        .subCategory(product.getSubCategory())
+        .stock(product.getStock())
+        .rating(product.getRating())
+        .reviewCount(product.getReviewCount())
+        .build();
+}
+
 }

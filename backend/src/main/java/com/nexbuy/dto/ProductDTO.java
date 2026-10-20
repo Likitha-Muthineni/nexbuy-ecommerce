@@ -19,4 +19,5 @@ public class ProductDTO {
     private Integer stock;
     private Double rating;
     private Integer reviewCount;
+    private String subCategory;
 }
